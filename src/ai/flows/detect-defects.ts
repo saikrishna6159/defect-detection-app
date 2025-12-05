@@ -47,12 +47,7 @@ const detectDefectsFlow = ai.defineFlow(
         outputSchema: DetectDefectsOutputSchema,
     },
     async (input) => {
-        const { output } = await objectDetectionPrompt(input, { model: googleAI.model('gemini-2.5-flash-od') });
-        // The OD model may not return IDs, so let's add them.
-        const defectsWithIds = output!.defects.map((defect, index) => ({
-            ...defect,
-            id: index + 1,
-        }));
-        return { defects: defectsWithIds };
+        const { output } = await objectDetectionPrompt(input, { model: ai.model('gemini-2.5-flash') });
+        return output!;
     }
 );
