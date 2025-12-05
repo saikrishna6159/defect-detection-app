@@ -11,6 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { DefectSchema } from '@/lib/types';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const DetectDefectsInputSchema = z.object({
     imageDataUri: z.string().describe(
@@ -28,8 +29,8 @@ export async function detectDefects(input: DetectDefectsInput): Promise<DetectDe
     return detectDefectsFlow(input);
 }
 
-const prompt = ai.definePrompt({
-    name: 'detectDefectsPrompt',
+const objectDetectionPrompt = ai.definePrompt({
+    name: 'objectDetectionPrompt',
     input: { schema: DetectDefectsInputSchema },
     output: { schema: DetectDefectsOutputSchema },
     prompt: `You are an expert in manufacturing quality control. Analyze the provided image for any defects like scratches, dents, corrosion, or inconsistencies. 
@@ -46,7 +47,12 @@ const detectDefectsFlow = ai.defineFlow(
         outputSchema: DetectDefectsOutputSchema,
     },
     async (input) => {
-        const { output } = await prompt(input);
-        return output!;
+        const { output } = await objectDetectionPrompt(input, { model: googleAI.model('gemini-2.5-flash-od') });
+        // The OD model may not return IDs, so let's add them.
+        const defectsWithIds = output!.defects.map((defect, index) => ({
+            ...defect,
+            id: index + 1,
+        }));
+        return { defects: defectsWithIds };
     }
 );
