@@ -11,7 +11,6 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { DefectSchema } from '@/lib/types';
-import { googleAI } from '@genkit-ai/google-genai';
 
 const DetectDefectsInputSchema = z.object({
     imageDataUri: z.string().describe(
@@ -47,7 +46,16 @@ const detectDefectsFlow = ai.defineFlow(
         outputSchema: DetectDefectsOutputSchema,
     },
     async (input) => {
-        const { output } = await objectDetectionPrompt(input, { model: ai.model('gemini-2.5-flash') });
-        return output!;
+        const { output } = await objectDetectionPrompt(input);
+        if (!output) {
+            return { defects: [] };
+        }
+        // Assign a unique ID to each defect
+        const defectsWithIds = output.defects.map((defect, index) => ({
+            ...defect,
+            id: index + 1,
+        }));
+
+        return { defects: defectsWithIds };
     }
 );
