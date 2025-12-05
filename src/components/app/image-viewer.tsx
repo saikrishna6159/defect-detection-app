@@ -46,6 +46,7 @@ export function ImageViewer({
 
     return () => {
       if (containerRef.current) {
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         resizeObserver.unobserve(containerRef.current);
       }
     };
@@ -95,19 +96,21 @@ export function ImageViewer({
                   <div
                     onClick={() => setSelectedDefectId(defect.id)}
                     className={cn(
-                        "absolute rounded-sm cursor-pointer transition-all duration-300",
-                        "hover:border-accent hover:scale-110",
-                        selectedDefectId === defect.id ? 'border-4 border-accent shadow-2xl scale-110' : 'border-2 border-accent/70',
+                        "absolute rounded-sm cursor-pointer transition-all duration-300 group",
+                        "hover:border-accent hover:scale-105",
+                        selectedDefectId === defect.id ? 'border-4 border-accent shadow-2xl scale-105' : 'border-2 border-accent/70',
                     )}
                     style={{
                       left: `${defect.location.x}%`,
                       top: `${defect.location.y}%`,
                       width: `${defect.location.width}%`,
                       height: `${defect.location.height}%`,
-                      transform: 'translate(-1px, -1px)'
                     }}
                   >
-                     <div className={cn("absolute -top-2 -right-2 bg-accent text-accent-foreground rounded-full h-5 w-5 flex items-center justify-center text-xs font-bold transition-transform", selectedDefectId === defect.id ? 'scale-100' : 'scale-0 group-hover:scale-100')}>{defect.id}</div>
+                     <div className={cn(
+                       "absolute -top-2.5 -right-2.5 bg-accent text-accent-foreground rounded-full h-6 w-6 flex items-center justify-center text-xs font-bold transition-transform", 
+                       selectedDefectId === defect.id ? 'scale-100' : 'scale-0 group-hover:scale-100'
+                      )}>{defect.id}</div>
                   </div>
                 </PopoverTrigger>
                 <PopoverContent className="w-80" side="right" align="start">
