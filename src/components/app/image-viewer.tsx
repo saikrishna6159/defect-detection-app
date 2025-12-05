@@ -96,9 +96,9 @@ export function ImageViewer({
                   <div
                     onClick={() => setSelectedDefectId(defect.id)}
                     className={cn(
-                        "absolute rounded-sm cursor-pointer transition-all duration-300 group",
+                        "absolute cursor-pointer transition-all duration-300 group box-border",
                         "hover:border-accent hover:scale-105",
-                        selectedDefectId === defect.id ? 'border-4 border-accent shadow-2xl scale-105' : 'border-2 border-accent/70',
+                        selectedDefectId === defect.id ? 'border-4 border-accent shadow-2xl scale-105 bg-accent/20' : 'border-2 border-accent/70 hover:bg-accent/10',
                     )}
                     style={{
                       left: `${defect.location.x}%`,
@@ -108,7 +108,7 @@ export function ImageViewer({
                     }}
                   >
                      <div className={cn(
-                       "absolute -top-2.5 -right-2.5 bg-accent text-accent-foreground rounded-full h-6 w-6 flex items-center justify-center text-xs font-bold transition-transform", 
+                       "absolute -top-3 -right-3 bg-accent text-accent-foreground rounded-full h-6 w-6 flex items-center justify-center text-xs font-bold transition-transform", 
                        selectedDefectId === defect.id ? 'scale-100' : 'scale-0 group-hover:scale-100'
                       )}>{defect.id}</div>
                   </div>
